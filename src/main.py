@@ -22,18 +22,14 @@ def load_commands(path):
             return json.load(file)["commands"]
     except FileNotFoundError:
         txt.error(f"No such preset: {path}")
-        sys.exit(1)
     except json.JSONDecodeError as error:
         txt.error(f"Bad JSON in {path}: {error}")
-        sys.exit(1)
 
 if len(sys.argv) != 2:
     txt.note("Usage: python {sys.argv[0]} <preset.json>")
-    sys.exit(1)
 
 if shutil.which("adb") is None:
     txt.error("adb not found. Install adb or add existing installation to PATH.")
-    sys.exit(1)
 
 commands = load_commands(sys.argv[1])
 
